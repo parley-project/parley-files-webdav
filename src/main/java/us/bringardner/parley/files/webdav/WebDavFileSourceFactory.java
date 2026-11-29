@@ -786,7 +786,11 @@ public class WebDavFileSourceFactory extends FileSourceFactory {
 	}
 
 
-	private final FileSourceUser principal = new FileSourceUser() {
+	/**
+	 * The login. It has a name, not a number: -1, so it is never taken for the superuser (id 0), who is not held to the
+	 * permission bits.
+	 */
+	private final FileSourceUser principal = new FileSourceUser(-1, "UnKnown") {
 
 		private static final long serialVersionUID = 1L;
 
